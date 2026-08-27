@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SAMAR Mobile Choice Portal | Smart Phone Recommendation Engine</title>
+  <meta name="description" content="Find the best smartphone for your exact budget, RAM, and storage with the SAMAR smart match recommendation engine.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <!-- ==================== HEADER / NAVBAR ==================== -->
+  <header class="header">
+    <div class="container nav-container">
+      <div class="brand-logo" onclick="window.scrollTo({top:0, behavior:'smooth'})">
+        <div class="logo-icon">S</div>
+        <div class="brand-text">
+          <span class="brand-title">SAMAR MOBILE CHOICE</span>
+          <span class="brand-subtitle">Smart Automated Mobile Advisor & Recommender</span>
+        </div>
+      </div>
+
+      <div class="nav-actions">
+        <button class="compare-open-btn" id="openCompareNavBtn" title="View Comparison">
+          ⚖️ Compare <span class="compare-badge" id="compareNavBadge">0</span>
+        </button>
+        <button class="currency-toggle-btn" id="currencyToggleBtn" title="Switch Currency">
+          <span id="currencyLabel">₹ INR</span>
+        </button>
+        <button class="theme-toggle-btn" id="themeToggleBtn" title="Toggle Theme">
+          <span id="themeIcon">🌙</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ==================== MAIN CONTENT ==================== -->
+  <main class="container">
+
+    <!-- HERO SECTION -->
+    <section class="hero-section">
+      <div class="hero-pill">
+        <span>✨ Powered by Samar Match Scoring Engine</span>
+      </div>
+      <h1 class="hero-title">
+        Enter Your Budget & Specs.<br>
+        <span class="highlight-gradient">Get Samar's Best Phone Picks.</span>
+      </h1>
+      <p class="hero-desc">
+        Never overpay or make a compromise. Input your budget, required RAM, and storage to instantly discover the top-performing smartphone with expert benchmarks, camera ratings, and value scores.
+      </p>
+    </section>
+
+    <!-- CONTROL PANEL / FILTER HUB -->
+    <section class="filter-panel">
+      <div class="filter-grid">
+
+        <!-- 1. BUDGET INPUT -->
+        <div class="filter-group">
+          <div class="filter-label">
+            <span>💰 Max Budget:</span>
+            <span class="highlight-val" id="budgetValueText">₹35,000</span>
+          </div>
+          <div class="budget-control">
+            <div class="range-slider-wrapper">
+              <input type="range" id="budgetSlider" class="custom-range" min="7000" max="150000" step="500" value="35000">
+            </div>
+            <div style="display:flex; align-items:center; gap:0.5rem;">
+              <span style="font-size:0.8rem; color:var(--text-muted);">Exact:</span>
+              <input type="number" id="budgetInputNumber" class="priority-select" style="padding:0.35rem 0.65rem; font-size:0.85rem;" value="35000">
+            </div>
+            <!-- Quick budget pills -->
+            <div class="budget-quick-pills" id="quickPillsContainer">
+              <button class="quick-pill" data-min="0" data-max="15000" data-target="15000">&lt; ₹15K</button>
+              <button class="quick-pill" data-min="15001" data-max="25000" data-target="25000">₹15K–₹25K</button>
+              <button class="quick-pill active" data-min="25001" data-max="45000" data-target="35000">₹25K–₹45K</button>
+              <button class="quick-pill" data-min="45001" data-max="75000" data-target="60000">₹45K–₹75K</button>
+              <button class="quick-pill" data-min="75001" data-max="200000" data-target="130000">Flagship ₹75K+</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- 2. RAM SELECTOR -->
+        <div class="filter-group">
+          <div class="filter-label">
+            <span>⚡ Minimum RAM:</span>
+          </div>
+          <div class="btn-select-group" id="ramSelector">
+            <button class="select-chip active" data-val="any">Any</button>
+            <button class="select-chip" data-val="4">4 GB</button>
+            <button class="select-chip" data-val="6">6 GB</button>
+            <button class="select-chip" data-val="8">8 GB</button>
+            <button class="select-chip" data-val="12">12 GB</button>
+            <button class="select-chip" data-val="16">16 GB</button>
+          </div>
+        </div>
+
+        <!-- 3. STORAGE SELECTOR -->
+        <div class="filter-group">
+          <div class="filter-label">
+            <span>💾 Minimum Storage:</span>
+          </div>
+          <div class="btn-select-group" id="storageSelector">
+            <button class="select-chip active" data-val="any">Any</button>
+            <button class="select-chip" data-val="64">64 GB</button>
+            <button class="select-chip" data-val="128">128 GB</button>
+            <button class="select-chip" data-val="256">256 GB</button>
+            <button class="select-chip" data-val="512">512 GB</button>
+            <button class="select-chip" data-val="1024">1 TB</button>
+          </div>
+        </div>
+
+        <!-- 4. PRIMARY FOCUS / PRIORITY -->
+        <div class="filter-group">
+          <div class="filter-label">
+            <span>🎯 Primary Focus:</span>
+          </div>
+          <select id="prioritySelect" class="priority-select">
+            <option value="all-rounder">🏆 Balanced All-Rounder</option>
+            <option value="gaming">🎮 Heavy Gaming & Performance</option>
+            <option value="camera">📸 Best Camera & 4K Video</option>
+            <option value="battery">🔋 Monster Battery & Fast Charge</option>
+            <option value="clean-ui">⚡ Clean OS & Long Updates</option>
+          </select>
+        </div>
+
+        <!-- 5. BGMI GAMING FPS SELECTOR -->
+        <div class="filter-group">
+          <div class="filter-label">
+            <span>🎮 Min BGMI Gaming FPS:</span>
+          </div>
+          <div class="btn-select-group" id="bgmiFpsSelector">
+            <button class="select-chip active" data-val="any">Any FPS</button>
+            <button class="select-chip" data-val="60">60 FPS</button>
+            <button class="select-chip" data-val="90">90 FPS</button>
+            <button class="select-chip" data-val="120">120 FPS</button>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- SECONDARY CONTROLS (SEARCH & BRANDS) -->
+      <div class="filter-secondary-row">
+        <div class="search-input-box">
+          <span class="search-icon">🔍</span>
+          <input type="text" id="searchInput" placeholder="Search phone name, chipset (e.g. Snapdragon 8 Gen 3), or feature...">
+        </div>
+
+        <div class="brand-chips-wrap" id="brandChipsContainer">
+          <button class="brand-chip active" data-brand="all">All Brands</button>
+          <button class="brand-chip" data-brand="Apple">Apple</button>
+          <button class="brand-chip" data-brand="Samsung">Samsung</button>
+          <button class="brand-chip" data-brand="OnePlus">OnePlus</button>
+          <button class="brand-chip" data-brand="Xiaomi">Xiaomi/POCO</button>
+          <button class="brand-chip" data-brand="iQOO">iQOO</button>
+          <button class="brand-chip" data-brand="Vivo">Vivo</button>
+          <button class="brand-chip" data-brand="Realme">Realme</button>
+          <button class="brand-chip" data-brand="Google Pixel">Pixel</button>
+          <button class="brand-chip" data-brand="Nothing">Nothing</button>
+          <button class="brand-chip" data-brand="Motorola">Motorola</button>
+          <button class="brand-chip" data-brand="Honor">Honor</button>
+          <button class="brand-chip" data-brand="Infinix">Infinix</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- BUDGET STRETCH ADVICE BANNER -->
+    <div class="stretch-advice-banner" id="stretchBanner" style="display:none;">
+      <div id="stretchBannerContent" style="display:flex; align-items:center; justify-content:space-between; width:100%; flex-wrap:wrap; gap:1rem;">
+        <!-- Injected via JavaScript -->
+      </div>
+    </div>
+
+    <!-- RESULTS BAR -->
+    <div class="results-header-bar">
+      <h2 class="results-count-title">
+        Recommended Phones Under Your Budget
+        <span class="badge-count" id="resultsCount">0</span>
+      </h2>
+
+      <div class="sort-controls">
+        <span style="font-size:0.85rem; color:var(--text-muted);">Sort by:</span>
+        <select id="sortSelect" class="sort-select">
+          <option value="samar-score">★ Samar Match Score (Best First)</option>
+          <option value="price-low">💰 Price: Low to High</option>
+          <option value="price-high">💎 Price: High to Low</option>
+          <option value="antutu">⚡ Raw Performance (Antutu)</option>
+          <option value="rating">📸 Camera Rating</option>
+        </select>
+      </div>
+    </div>
+
+    <!-- PHONES GRID -->
+    <div class="phones-grid" id="resultsGrid">
+      <!-- Injected via JavaScript -->
+    </div>
+
+  </main>
+
+  <!-- ==================== FLOATING COMPARISON DRAWER ==================== -->
+  <div class="compare-drawer" id="compareDrawer">
+    <div class="container compare-bar-content">
+      <div class="compare-slots" id="compareSlots">
+        <!-- Injected via JavaScript -->
+      </div>
+
+      <div class="compare-action-btns">
+        <button class="btn-launch-compare" id="launchCompareBtn">
+          ⚖️ Compare Side-by-Side (<span id="compareCountBadge">0/3</span>)
+        </button>
+        <button class="btn-clear-compare" id="clearCompareBtn">Clear</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== PHONE DETAIL MODAL ==================== -->
+  <div class="modal-overlay" id="phoneDetailModal">
+    <div class="modal-container">
+      <button class="modal-close-btn" id="modalCloseBtn">✕</button>
+      <div class="modal-body" id="phoneDetailContent">
+        <!-- Injected via JavaScript -->
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== COMPARISON MATRIX MODAL ==================== -->
+  <div class="modal-overlay" id="compareModal">
+    <div class="modal-container comparison-modal-container">
+      <button class="modal-close-btn" id="compareModalCloseBtn">✕</button>
+      <div class="modal-body" id="compareModalContent">
+        <!-- Injected via JavaScript -->
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== FOOTER ==================== -->
+  <footer class="footer">
+    <div class="container">
+      <p style="margin-bottom:0.4rem;">
+        <strong>SAMAR Mobile Choice Portal</strong> &copy; 2026. Empowering smart smartphone decisions.
+      </p>
+      <p style="font-size:0.78rem;">
+        Samar Match Score analyzes real-time price-to-performance efficiency, RAM/ROM fulfillment, chipset benchmarks, camera optics, and battery durability.
+      </p>
+    </div>
+  </footer>
+
+  <!-- SCRIPTS -->
+  <script src="phones-data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
